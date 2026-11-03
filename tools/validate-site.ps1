@@ -66,7 +66,7 @@ $regionalLedgerBoundary = $ledger.Contains("Acer's official public operating-reg
     $ledger.Contains('Pan America as covering North and Latin America') -and
     $ledger.Contains('does not claim regional organization ownership, distributor or channel management, direct sales, country coverage, pipeline, revenue, or equal activity volume in every market')
 Assert-Check $regionalLedgerBoundary 'Decision ledger preserves regional terminology and ownership boundaries' 'Decision ledger is missing the approved regional terminology or ownership boundary'
-Assert-Check ($html.Contains('<link rel="stylesheet" href="styles.css?v=20261018">')) 'Stylesheet uses the current cache key' 'Stylesheet cache key is missing or altered'
+Assert-Check ($html.Contains('<link rel="stylesheet" href="styles.css?v=20261102">')) 'Stylesheet uses the current cache key' 'Stylesheet cache key is missing or altered'
 Assert-Check ($chatgptReview.Contains('Clark_Gurden_Resume_2026.pdf') -and -not $chatgptReview.Contains('Clark_Gurden_Resume_2026.docx')) 'Review brief names the current public resume PDF' 'Review brief still names an obsolete resume file'
 $furnitureImageRule = [regex]::Match($styles, '\.furniture-gallery\s+img\s*\{(?<declarations>[^}]*)\}', 'IgnoreCase')
 $wallpaperImageRule = [regex]::Match($styles, '\.wallpaper-proof-gallery\s+img\s*\{(?<declarations>[^}]*)\}', 'IgnoreCase')
@@ -421,16 +421,32 @@ Assert-Check $writingSectionPresent 'Selected Writing Voice is a complete sectio
 
 if ($writingSectionPresent) {
     $writingHtml = $writingSectionMatch.Value
-    $writingCards = [regex]::Matches($writingHtml, '<article\b[^>]*class="[^"]*writing-proof-card[^"]*"[^>]*>', 'IgnoreCase')
+    $writingCards = [regex]::Matches($writingHtml, '<article\b[^>]*class="[^"]*(?:writing-proof-card|display-writing-card)[^"]*"[^>]*>', 'IgnoreCase')
     $writingScopeSentence = 'Clark wrote these selected English passages. Product Management and technology partners supplied required specifications, claims, and partner language; specialist teams handled final visual design and page production.'
     $writingFixtures = @(
         @{
-            Context = 'immersive-display'
-            Label = 'Immersive display narrative'
-            Model = 'Predator X35'
-            Quote = '“pulls you in, wraps around your vision and refuses to let go.”'
-            Explanation = 'Leads with how the curvature and ultrawide scale feel to sit in front of, then lets the specifications carry the proof.'
-            Url = 'https://www.acer.com/gb-en/predator/monitors/x35'
+            Context = 'display-switching'
+            Label = 'A feature with a brand voice'
+            Model = 'Predator X34 OLED'
+            Quote = '“KVM: YOUR DIGITAL SWITCHBLADE”'
+            Explanation = 'Turns device switching into a concise cyberpunk metaphor; the supporting copy explains the practical benefit of the built-in KVM switch.'
+            Url = 'https://www.acer.com/us-en/predator/monitors/x34-oled'
+        },
+        @{
+            Context = 'display-panorama'
+            Label = 'Panoramic immersion'
+            Model = 'Predator Z57 MiniLED'
+            Quote = '“INFINITE IMMERSION. ENDLESS EXPERIENCES”'
+            Explanation = 'Frames a 57-inch, 32:9 display around cinematic scale, with resolution, MiniLED local dimming, and curvature supplying the technical proof.'
+            Url = 'https://www.acer.com/us-en/predator/monitors/z57-miniled'
+        },
+        @{
+            Context = 'display-oled-scale'
+            Label = 'OLED at a larger scale'
+            Model = 'Predator X39 OLED'
+            Quote = '“REDEFINE YOUR REALITY IN 39 INCHES”'
+            Explanation = 'Carries the shared brand language into a larger OLED format, anchoring the promise in screen size, contrast, and curved-screen immersion.'
+            Url = 'https://www.acer.com/us-en/predator/monitors/x39-oled'
         },
         @{
             Context = 'lifestyle-system'
@@ -459,21 +475,24 @@ if ($writingSectionPresent) {
     )
 
     Assert-Check ($writingSectionMatch.Value -match 'aria-labelledby="writing-proof-title"' -and $writingHtml.Contains('<h3 id="writing-proof-title">One Predator voice, adapted to four buyer contexts.</h3>')) 'Selected Writing Voice has the approved accessible heading' 'Selected Writing Voice heading or accessible label is missing or altered'
-    Assert-Check ($writingCards.Count -eq 4) 'Selected Writing Voice contains exactly four examples' 'Selected Writing Voice must contain exactly four examples'
-    Assert-Check ($writingHtml -notmatch '(?i)<(?:img|picture|figure|video|iframe|embed|object)\b') 'Selected Writing Voice remains image-free' 'Selected Writing Voice contains prohibited media'
+    Assert-Check ($writingCards.Count -eq 6) 'Selected Writing Voice contains exactly six examples' 'Selected Writing Voice must contain exactly six examples'
+    Assert-Check ($writingHtml -notmatch '(?i)<(?:picture|video|iframe|embed|object)\b' -and [regex]::Matches($writingHtml, '<img\b').Count -eq 3) 'Selected Writing Voice contains exactly three page captures and no embedded media' 'Selected Writing Voice page-capture or media boundary is incorrect'
+    Assert-Check ($writingHtml -notmatch 'monitors/x35' -and $writingHtml.Contains('aria-labelledby="display-writing-title"')) 'Display-writing group replaces the unavailable Predator X35 source' 'Display-writing grouping is missing or the obsolete link remains'
     Assert-Check ($writingHtml -notmatch 'class="[^"]*case-number[^"]*"') 'Selected Writing Voice remains unnumbered' 'Selected Writing Voice uses numbered-case styling'
     Assert-Check ($html -notmatch '(?is)<nav\b.*?href="#writing-proof".*?</nav>') 'Selected Writing Voice remains outside navigation' 'Selected Writing Voice has been added to navigation'
     Assert-Check ($writingHtml.Contains($writingScopeSentence)) 'Selected Writing Voice preserves the exact shared authorship boundary' 'Selected Writing Voice shared authorship boundary is missing or altered'
 
     $previousWritingIndex = -1
     foreach ($fixture in $writingFixtures) {
-        $contextOpen = "<article class=`"writing-proof-card`" data-writing-context=`"$($fixture.Context)`">"
-        $modelIndex = $writingHtml.IndexOf("<h4>$($fixture.Model)</h4>", [System.StringComparison]::Ordinal)
+        $fixtureClass = if ($fixture.Context.StartsWith('display-')) { 'display-writing-card' } else { 'writing-proof-card' }
+        $headingTag = if ($fixture.Context.StartsWith('display-')) { 'h5' } else { 'h4' }
+        $contextOpen = "<article class=`"$fixtureClass`" data-writing-context=`"$($fixture.Context)`">"
+        $modelIndex = $writingHtml.IndexOf("<$headingTag>$($fixture.Model)</$headingTag>", [System.StringComparison]::Ordinal)
         $approvedQuote = "<blockquote cite=`"$($fixture.Url)`">$($fixture.Quote)</blockquote>"
         $approvedAnchorStart = "<a class=`"text-link`" href=`"$($fixture.Url)`" target=`"_blank`" rel=`"noopener noreferrer`">"
         $fixtureComplete = $writingHtml.Contains($contextOpen) -and
             $writingHtml.Contains("<p class=`"writing-proof-label`">$($fixture.Label)</p>") -and
-            $writingHtml.Contains("<h4>$($fixture.Model)</h4>") -and
+            $writingHtml.Contains("<$headingTag>$($fixture.Model)</$headingTag>") -and
             $writingHtml.Contains($approvedQuote) -and
             $writingHtml.Contains("<p>$($fixture.Explanation)</p>") -and
             $writingHtml.Contains($approvedAnchorStart)
@@ -484,7 +503,7 @@ if ($writingSectionPresent) {
 
     $writingQuotes = [regex]::Matches($writingHtml, '<blockquote\b[^>]*>.*?</blockquote>', 'IgnoreCase,Singleline')
     $writingLinks = [regex]::Matches($writingHtml, '<a\b[^>]*class="[^"]*text-link[^"]*"[^>]*>', 'IgnoreCase')
-    Assert-Check ($writingQuotes.Count -eq 4 -and $writingLinks.Count -eq 4) 'Selected Writing Voice uses one quote and one source link per example' 'Selected Writing Voice quote or source-link count is incorrect'
+    Assert-Check ($writingQuotes.Count -eq 6 -and $writingLinks.Count -eq 6) 'Selected Writing Voice uses one quote and one source link per example' 'Selected Writing Voice quote or source-link count is incorrect'
     Assert-Check (@($writingLinks | Where-Object { $_.Value -notmatch 'target="_blank"' -or $_.Value -notmatch 'rel="noopener noreferrer"' }).Count -eq 0) 'All selected-writing source links use safe external-link attributes' 'A selected-writing source link is missing target or noopener noreferrer'
 
     $writingForbiddenPattern = '(?i)\b(?:complete|entire)\s+page\s+(?:authorship|ownership)\b|\bpartner[- ]language\s+authorship\b|\bsole\s+(?:author|owner|ownership)\b|\b(?:owned|created)\s+(?:the\s+)?(?:product summary|final visual design|page production)\b|\b(?:pre[- ]AI|before AI|AI[- ]written)\b|\b(?:award-winning|resulted in|drove|increased)\b'
@@ -500,7 +519,7 @@ if ($writingSectionPresent) {
     Assert-Check ($styles.Contains($writingCssTarget)) 'Selected-writing links enforce 44px targets' 'Selected-writing link target sizing is missing or altered'
 
     $writingLedgerPresent = $ledger.Contains('Official pages verify the published wording and product context only; authorship is user-attested.') -and
-        $ledger.Contains('Do not transfer the 2026 display-launch contribution boundary to Predator X35.') -and
+        $ledger.Contains('Do not transfer the 2026 display-launch contribution boundary to the historical display-writing group.') -and
         $ledger.Contains('Metadata, structured data, navigation, downloadable portfolio PDF, and résumé remain unchanged.')
     Assert-Check $writingLedgerPresent 'Decision ledger preserves selected-writing evidence and artifact boundaries' 'Decision ledger is missing selected-writing evidence or artifact boundaries'
 }
@@ -515,9 +534,8 @@ Assert-Check ($displaySectionMatch.Success -and $displaySectionMatch.Value.Conta
 $displayBreadthForbiddenPattern = '(?is)\b(?:all|every|entire)\b.{0,35}\b(?:gaming[- ]?)?(?:monitor|display)\s+portfolio\b|\b\d+\+?\s+(?:gaming[- ]?)?(?:monitors?|displays?)\b|\b(?:Predator X35|Predator Z57)\b|\b(?:older|historical|earlier)\b.{0,120}\b(?:product summar(?:y|ies)|page structure|image approval|final visual design|production)\b'
 Assert-Check ($displaySectionMatch.Success -and $displaySectionMatch.Value -notmatch $displayBreadthForbiddenPattern) 'Public display proof avoids total-portfolio, count, historical-product, and transferred-scope claims' 'Public display proof contains an unaudited total/count, historical product, or transferred recent-launch scope'
 $displayBreadthLedgerPresent = $ledger.Contains('broad assigned Predator and Acer Nitro gaming-monitor coverage over roughly a decade/much of his Acer tenure') -and
-    $ledger.Contains('Predator X35 appears publicly only in Selected Writing Voice as a user-attested excerpt') -and
-    $ledger.Contains('Predator Z57') -and
-    $ledger.Contains('internal historical breadth context only')
+    $ledger.Contains('Predator X35 was removed after its official page became unavailable.') -and
+    $ledger.Contains('Predator X34 OLED, Predator Z57 MiniLED, and Predator X39 OLED appear only as historical display-writing proof')
 Assert-Check $displayBreadthLedgerPresent 'Decision ledger preserves the display-breadth and historical-evidence boundary' 'Decision ledger is missing the approved display-breadth or historical-product boundary'
 
 if ($PublicationReady) {
