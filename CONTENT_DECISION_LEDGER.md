@@ -22,7 +22,7 @@ This ledger records the evidence boundary and publication decisions for Clark Gu
 
 ## Publication decisions
 
-- Top-level positioning is “Clark Gurden | Senior Product Marketing & Global Brand Strategy,” supported by Gaming Hardware, Portfolio Architecture, and Global GTM & Enablement. The portfolio presents senior judgment across positioning, claims governance, launch systems, technical sales enablement, information architecture, and brand worldbuilding rather than framing Clark primarily as a copywriter.
+- The earlier product-marketing-first positioning was superseded by the November 22, 2026 writer-positioning decision below.
 - Every human-facing product or model reference uses its complete official public name, including the Predator or Acer Nitro prefix. This applies to the site, accessibility text, link labels, maintenance sources, downloadable portfolio PDF, and résumé; URLs, asset filenames, CSS identifiers, and anchors remain unchanged.
 - Neo variants are treated as product-specific extensions of their parent Predator Helios or Predator Triton family positioning. No standalone Neo tier is asserted.
 - Predator Orion X is the verified representative Orion launch. It does not establish an Orion Neo/X/3000/5000/7000 tier ladder.
@@ -149,3 +149,9 @@ This ledger records the evidence boundary and publication decisions for Clark Gu
 - Add bounded global-source handoff context for EMEA, Pan America, and Pan Asia Pacific. Do not infer remote employment, rare time-zone overlap, independent delivery, regional notification of DAM/CMS changes, or outcomes.
 - Predator Atlas 7 is publicly documented in Acer's September 2, 2026 announcement: https://news.acer.com/acer-expands-gaming-handheld-portfolio-with-predator-atlas-7. Clark's distinct contribution remains user-confirmed pre-launch product-summary preparation before departure, not final approval or launch execution. No additional principal case or imagery is added.
 - Preserve the hero, case order, four approved writing excerpts, existing image crops, trademarks, and the three audience-specific filtered views. Keep private public-evidence backups outside the repository; never archive or reproduce confidential Acer product sheets.
+
+## Writer positioning and website-first order — November 22, 2026
+
+- On November 22, 2026, Clark authorized writer-first positioning: Senior Brand Copywriter & Copy Lead, supported by Website Content Architecture, Brand Voice & Message Hierarchy, and Global Launch Copy. This is functional professional positioning, not a replacement for historical Acer employment titles or a new people-management claim. The Predator Gaming Technology Hub is case 01 and visible in both strategy and creative views; Predator Atlas 8 is case 02 and remains strategy-only. The user authorized implementation and publication of these three targeted changes. Preserve design, writing excerpts, presentation links, factual contribution boundaries, and both downloadable PDFs.
+- Hero introduction: “Turns complex products into clear website stories through content architecture, brand voice, message hierarchy, and global launch copy.”
+- Metadata, structured-data job title, and footer identity follow the new headline. Historical About content and technical evidence remain intact. No new outcome, title-history, agency-client, or management claims were introduced.

@@ -40,10 +40,10 @@ function Assert-Check {
 Write-Host "Clark Gurden portfolio validation`n"
 
 $canonicalPortfolioUrl = 'https://cybervargr.github.io/clark-gurden-portfolio/'
-$expectedTitle = 'Clark Gurden | Product Marketing, Brand Strategy & Global Launch Messaging'
-$expectedDescription = 'Senior product marketing portfolio spanning global brand strategy, creative messaging, partner and sales-facing documentation, and international hardware launches.'
-$expectedOgDescription = 'Global product positioning, creative messaging, source content for regional teams, and launch systems across consumer, gaming, and commercial hardware.'
-$expectedHeroIntro = 'Turns complex hardware into clear buyer choices through positioning, launch messaging, and the source content regional teams and partners sell from.'
+$expectedTitle = 'Clark Gurden | Senior Brand Copywriter & Copy Lead'
+$expectedDescription = 'Senior brand copywriter and copy lead portfolio covering website content architecture, brand voice, message hierarchy, and global product launch copy.'
+$expectedOgDescription = 'Website content strategy, brand voice, message hierarchy, and global launch copy across technology and hardware.'
+$expectedHeroIntro = 'Turns complex products into clear website stories through content architecture, brand voice, message hierarchy, and global launch copy.'
 $expectedWorkSupport = 'Across category entry, portfolio architecture, launch messaging, claims substantiation, partner and sales-facing documentation, and brand worldbuilding, each example shows the problem, decision, ownership boundary, and public evidence.'
 $expectedAboutHeading = 'Senior product marketing across gaming, consumer, and commercial hardware.'
 $expectedAboutFirst = 'Clark Gurden spent 10+ years at Acer headquarters in Taiwan, from April 2016 to July 2026, shaping global product marketing across Predator, Acer Nitro, AI PCs, and commercial hardware.'
@@ -53,9 +53,9 @@ $expectedAboutRegional = 'He is based in Michigan, is a native English speaker, 
 Assert-Check ($html.Contains("<title>$expectedTitle</title>") -and $html.Contains("<meta property=`"og:title`" content=`"$expectedTitle`">")) 'Page and Open Graph titles use the approved senior positioning' 'Page or Open Graph title is missing the approved senior positioning'
 Assert-Check ($html.Contains("<meta name=`"description`" content=`"$expectedDescription`">")) 'Meta description uses the approved senior positioning' 'Meta description is missing or altered'
 Assert-Check ($html.Contains("<meta property=`"og:description`" content=`"$expectedOgDescription`">")) 'Open Graph description uses the approved senior positioning' 'Open Graph description is missing or altered'
-Assert-Check ($html.Contains('<meta property="og:image:alt" content="Clark Gurden portfolio: product marketing, brand strategy, and global launch messaging.">')) 'Open Graph image has the approved audience-neutral alt text' 'Open Graph image alt text is missing or differs from the approved preview'
-Assert-Check ($html.Contains('<p class="hero-role">Senior Product Marketing &<br>Global Brand Strategy</p>')) 'Hero role uses the approved senior positioning' 'Hero role is missing or altered'
-Assert-Check ($html.Contains('<p class="hero-domain"><span>Consumer &amp; Commercial Hardware</span><span>Portfolio Architecture</span><span>Global Launch Messaging</span></p>')) 'Hero domains use the approved three-part scope' 'Hero domains are missing or altered'
+Assert-Check ($html.Contains('<meta property="og:image:alt" content="Clark Gurden portfolio: brand copywriting, website content strategy, and global launch copy.">')) 'Open Graph image has the approved audience-neutral alt text' 'Open Graph image alt text is missing or differs from the approved preview'
+Assert-Check ($html.Contains('<p class="hero-role">Senior Brand Copywriter &<br>Copy Lead</p>')) 'Hero role uses the approved senior positioning' 'Hero role is missing or altered'
+Assert-Check ($html.Contains('<p class="hero-domain"><span>Website Content Architecture</span><span>Brand Voice &amp; Message Hierarchy</span><span>Global Launch Copy</span></p>')) 'Hero domains use the approved three-part scope' 'Hero domains are missing or altered'
 Assert-Check ($html.Contains($expectedHeroIntro)) 'Hero introduction uses the approved senior scope' 'Hero introduction is missing or altered'
 Assert-Check ($html.Contains($expectedWorkSupport)) 'Selected Work support line uses the approved scope' 'Selected Work support line is missing or altered'
 Assert-Check ($html.Contains("<h2>$expectedAboutHeading</h2>") -and $html.Contains($expectedAboutFirst) -and $html.Contains($expectedAboutSecond) -and $html.Contains($expectedAboutRegional)) 'About positioning is complete and exact' 'About heading or approved positioning paragraphs are missing or altered'
@@ -100,7 +100,7 @@ if ($jsonLdMatch.Success) {
     try {
         $jsonLd = $jsonLdMatch.Groups[1].Value | ConvertFrom-Json
         $requiredKnowledge = @('Portfolio Architecture', 'Information Architecture', 'Claims Substantiation')
-        $jsonLdValid = $jsonLd.jobTitle -eq 'Product Marketing & Global Brand Strategy' -and
+        $jsonLdValid = $jsonLd.jobTitle -eq 'Senior Brand Copywriter & Copy Lead' -and
             $jsonLd.url -eq $canonicalPortfolioUrl -and
             @($jsonLd.sameAs).Count -eq 1 -and
             $jsonLd.sameAs[0] -eq 'https://www.linkedin.com/in/clark-gurden' -and
@@ -180,6 +180,9 @@ $supportingModulesKeepCover = $styles.Contains('.tech-visuals>div img{width:100%
 $grapheneGetsIndividualContain = $styles.Contains('.tech-visuals>div img.graphene-module{object-fit:contain;background:#000}')
 Assert-Check ($html.Contains($grapheneImage) -and $grapheneClassCount -eq 1) 'Graphene TIM keeps its source asset, dimensions, loading, alt text, and unique individual class' 'Graphene TIM evidence markup is missing, altered, or its individual class is not unique'
 Assert-Check ($supportingModulesKeepCover -and $grapheneGetsIndividualContain) 'Only Graphene TIM is contained; the other supporting modules retain editorial cover frames' 'Technology Hub supporting-image crop rules are missing, blanket-altered, or no longer protect Graphene TIM'
+$hubCaseOrder = $html.IndexOf('id="technology-hub"') -lt $html.IndexOf('id="atlas"')
+Assert-Check $hubCaseOrder 'Technology Hub leads the portfolio before Predator Atlas 8' 'Technology Hub must precede Predator Atlas 8'
+Assert-Check ($html -match '<article class="case tech-hub" id="technology-hub" data-focus-section data-focus="strategy creative">' -and $html.Contains('01 · Flagship case · Content architecture') -and $html.Contains('02 · Handheld gaming · Computex 2026')) 'Hub numbering and creative-route visibility match the approved order' 'Hub/Atlas numbering or creative-route visibility is incorrect'
 $technologyHubSearchSentence = "Across launches, Clark incorporated reciprocal product-to-technology-pillar links into content planning as part of the site’s search architecture, and later structured FAQs to support search and answer-engine discovery."
 $technologyHubMatch = [regex]::Match($html, '(?s)<article\b[^>]*class="case tech-hub"[^>]*id="technology-hub"[^>]*>.*?</article>', 'IgnoreCase')
 Assert-Check ($technologyHubMatch.Success -and $technologyHubMatch.Value.Contains($technologyHubSearchSentence)) 'Technology Hub includes the exact reciprocal-link and FAQ discovery workflow' 'Technology Hub search-architecture sentence is missing or altered'
