@@ -35,7 +35,7 @@ This is a small static site, not a framework application. No npm build or server
 - `index.html`: content, metadata, JSON-LD, evidence links, downloads, Google ownership tag, Cloudflare beacon.
 - `styles.css`: responsive visual system; `script.js`: mobile menu, year, audience-focused filtering.
 - `assets/`: optimized approved public-evidence images, favicon, audience-neutral social preview.
-- `downloads/`: public portfolio PDF (8 pages) and résumé PDF (2 pages), last rendered and reviewed October 12.
+- `downloads/`: public portfolio and résumé PDFs. The December 4, 2026 portfolio edition is an 11-page, bookmarked version of the current site evidence.
 - `tools/validate-site.ps1`: content/asset/claim checks, with optional `-PublicationReady` and `-PythonExecutable`.
 
 There is no editable résumé master or reproducible document-authoring toolchain inside the repository. A private Word draft and prior review scripts are migration aids, not an automatically approved publishing source. Some older scripts contain old-PC runtime paths and must be adapted and reviewed before use.

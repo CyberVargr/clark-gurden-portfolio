@@ -161,3 +161,5 @@ This ledger records the evidence boundary and publication decisions for Clark Gu
 - The revised professional headline is “Senior Technology & Brand Copywriter.” The name remains the homepage H1. The Technology Hub and technical focus route retain their current placement and behavior.
 - Acer’s January 2026 announcement covers the Acer Veriton Vero 6000 All-in-One. Attribute durability testing and verify the applicable standard by model and market. Predator Atlas 7 links to Acer’s public September announcement. Clark’s role remains pre-launch summary preparation before departure.
 - The Hub search note describes the copy team’s SEO work and Clark’s use of Semrush, internal links, and source-checked answer-first FAQs, as recorded in the December 2 handoff.
+
+- The December 4, 2026 downloadable portfolio mirrors the copywriting title, Hub-first case order, six sourced writing excerpts, display comparison, worldbuilding, qualified Veriton reconstruction, and timestamped launch appearances. It uses the approved site images and marks the reconstruction as based on public specifications.
