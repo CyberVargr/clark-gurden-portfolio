@@ -40,8 +40,8 @@ function Assert-Check {
 Write-Host "Clark Gurden portfolio validation`n"
 
 $canonicalPortfolioUrl = 'https://cybervargr.github.io/clark-gurden-portfolio/'
-$expectedTitle = 'Clark Gurden | Senior Brand Copywriter & Copy Lead'
-$expectedDescription = 'Senior brand copywriter and copy lead portfolio covering website content architecture, brand voice, message hierarchy, and global product launch copy.'
+$expectedTitle = 'Clark Gurden | Senior Technology & Brand Copywriter'
+$expectedDescription = 'Senior technology and brand copywriter portfolio covering website content architecture, on-page SEO, brand voice, message hierarchy, and global product launch copy.'
 $expectedOgDescription = 'Website content strategy, brand voice, message hierarchy, and global launch copy across technology and hardware.'
 $expectedHeroIntro = 'Turns complex products into clear website stories through content architecture, brand voice, message hierarchy, and global launch copy.'
 $expectedWorkSupport = 'Across category entry, portfolio architecture, launch messaging, claims substantiation, partner and sales-facing documentation, and brand worldbuilding, each example shows the problem, decision, ownership boundary, and public evidence.'
@@ -54,7 +54,7 @@ Assert-Check ($html.Contains("<title>$expectedTitle</title>") -and $html.Contain
 Assert-Check ($html.Contains("<meta name=`"description`" content=`"$expectedDescription`">")) 'Meta description uses the approved senior positioning' 'Meta description is missing or altered'
 Assert-Check ($html.Contains("<meta property=`"og:description`" content=`"$expectedOgDescription`">")) 'Open Graph description uses the approved senior positioning' 'Open Graph description is missing or altered'
 Assert-Check ($html.Contains('<meta property="og:image:alt" content="Clark Gurden portfolio: brand copywriting, website content strategy, and global launch copy.">')) 'Open Graph image has the approved audience-neutral alt text' 'Open Graph image alt text is missing or differs from the approved preview'
-Assert-Check ($html.Contains('<p class="hero-role">Senior Brand Copywriter &<br>Copy Lead</p>')) 'Hero role uses the approved senior positioning' 'Hero role is missing or altered'
+Assert-Check ($html.Contains('<p class="hero-role">Senior Technology &amp;<br>Brand Copywriter</p>')) 'Hero role uses the approved senior positioning' 'Hero role is missing or altered'
 Assert-Check ($html.Contains('<p class="hero-domain"><span>Website Content Architecture</span><span>Brand Voice &amp; Message Hierarchy</span><span>Global Launch Copy</span></p>')) 'Hero domains use the approved three-part scope' 'Hero domains are missing or altered'
 Assert-Check ($html.Contains($expectedHeroIntro)) 'Hero introduction uses the approved senior scope' 'Hero introduction is missing or altered'
 Assert-Check ($html.Contains($expectedWorkSupport)) 'Selected Work support line uses the approved scope' 'Selected Work support line is missing or altered'
@@ -100,7 +100,7 @@ if ($jsonLdMatch.Success) {
     try {
         $jsonLd = $jsonLdMatch.Groups[1].Value | ConvertFrom-Json
         $requiredKnowledge = @('Portfolio Architecture', 'Information Architecture', 'Claims Substantiation')
-        $jsonLdValid = $jsonLd.jobTitle -eq 'Senior Brand Copywriter & Copy Lead' -and
+        $jsonLdValid = $jsonLd.jobTitle -eq 'Senior Technology & Brand Copywriter' -and
             $jsonLd.url -eq $canonicalPortfolioUrl -and
             @($jsonLd.sameAs).Count -eq 1 -and
             $jsonLd.sameAs[0] -eq 'https://www.linkedin.com/in/clark-gurden' -and
@@ -149,7 +149,7 @@ $canonicalLinkLabels = @(
     'View Live Page: Acer Nitro Blaze Link',
     'View Live Page: Predator Helios 18 AI',
     'View Live Page: Predator Triton 14 AI',
-    'Predator Orion X — official April 2023 announcement',
+    'Official April 2023 announcement for Predator Orion X',
     'View the Predator XB273K 3D family page',
     'View the Predator X34 F1 family page',
     'View Live Page: Predator Thronos Air',
@@ -183,9 +183,9 @@ Assert-Check ($supportingModulesKeepCover -and $grapheneGetsIndividualContain) '
 $hubCaseOrder = $html.IndexOf('id="technology-hub"') -lt $html.IndexOf('id="atlas"')
 Assert-Check $hubCaseOrder 'Technology Hub leads the portfolio before Predator Atlas 8' 'Technology Hub must precede Predator Atlas 8'
 Assert-Check ($html -match '<article class="case tech-hub" id="technology-hub" data-focus-section data-focus="strategy creative">' -and $html.Contains('01 · Flagship case · Content architecture') -and $html.Contains('02 · Handheld gaming · Computex 2026')) 'Hub numbering and creative-route visibility match the approved order' 'Hub/Atlas numbering or creative-route visibility is incorrect'
-$technologyHubSearchSentence = "Across launches, Clark incorporated reciprocal product-to-technology-pillar links into content planning as part of the site’s search architecture, and later structured FAQs to support search and answer-engine discovery."
+$technologyHubSearchSentence = "Clark wrote and organized pillar pages for gaming categories and product families, linking them in the copy so readers could move from an overview to a specific product."
 $technologyHubMatch = [regex]::Match($html, '(?s)<article\b[^>]*class="case tech-hub"[^>]*id="technology-hub"[^>]*>.*?</article>', 'IgnoreCase')
-Assert-Check ($technologyHubMatch.Success -and $technologyHubMatch.Value.Contains($technologyHubSearchSentence)) 'Technology Hub includes the exact reciprocal-link and FAQ discovery workflow' 'Technology Hub search-architecture sentence is missing or altered'
+Assert-Check ($technologyHubMatch.Success -and $technologyHubMatch.Value.Contains($technologyHubSearchSentence) -and $technologyHubMatch.Value.Contains("He used Semrush to track competitor visibility for priority terms and revise headings, keywords, and FAQs. He used AI tools and prompts he built to draft answer-first FAQs, then checked claims against source material.")) 'Technology Hub includes the approved pillar-page, Semrush, and FAQ wording' 'Technology Hub SEO wording is missing or altered'
 
 $externalTargets = [regex]::Matches($html, '<a\b[^>]*target="_blank"[^>]*>', 'IgnoreCase')
 $unsafeTargets = @($externalTargets | Where-Object { $_.Value -notmatch 'rel="noopener noreferrer"' })
@@ -219,7 +219,7 @@ if ($worldbuildingSectionMatch.Success) {
     })
 
     Assert-Check ($worldbuildingHtml -match 'aria-labelledby="brand-worldbuilding-title"' -and $worldbuildingHtml.Contains('<h3 id="brand-worldbuilding-title">Building Predator beyond product specifications.</h3>')) 'Worldbuilding heading and accessible label are complete' 'Worldbuilding heading or accessible label is missing'
-    Assert-Check ($worldbuildingHtml.Contains('Brand worldbuilding &amp; creative direction · 2018–2023')) 'Worldbuilding eyebrow is exact' 'Worldbuilding eyebrow is missing or altered'
+    Assert-Check ($worldbuildingHtml.Contains('Brand worldbuilding &amp; creative direction · 2018 to 2023')) 'Worldbuilding eyebrow is exact' 'Worldbuilding eyebrow is missing or altered'
     Assert-Check ($worldbuildingHtml.Contains("Across Predatorverse, Summon Your Strength, and Predator’s gaming-wallpaper program, Clark translated hardware technologies into coherent brand worlds and guided upstream narrative and creative direction before specialist production.")) 'Worldbuilding lead is exact' 'Worldbuilding lead is missing or altered'
     Assert-Check ($worldbuildingHtml.Contains('<h4>Predatorverse narrative system</h4>')) '2018 Predatorverse subsection exists' '2018 Predatorverse subsection is missing'
     Assert-Check ($worldbuildingHtml.Contains('Within Acer, Clark originated and wrote the early Predatorverse source narrative: the campaign backstory; product- and character-inspired hero-card content; character and world names; weapons and abilities; and the technology connections that made the system coherent. External writers, artists, and agencies adapted those materials into the final graphic novels, campaign films, and visual assets.')) '2018 Predatorverse role boundary is exact' '2018 Predatorverse role boundary is missing or altered'
@@ -276,7 +276,7 @@ $systemsSectionMatch = [regex]::Match($html, '(?s)<section\b[^>]*id="systems"[^>
 Assert-Check ($systemsSectionMatch.Success) 'Systems & Scale section exists' 'Systems & Scale section is missing'
 if ($systemsSectionMatch.Success) {
     $systemsHtml = $systemsSectionMatch.Value
-    $damCardCopy = 'Clear source content, translation partnerships, and review loops supported regional adaptation. Enterprise DAM/CMS publishing, asset replacement, version management, and obsolete-file removal kept current approved launch materials organized and easier for teams in all three Acer regions—EMEA, Pan America, and Pan Asia Pacific—to locate when needed.'
+    $damCardCopy = 'Clear source content, translation partnerships, and review loops supported regional adaptation. Enterprise DAM/CMS publishing, asset replacement, version management, and obsolete-file removal kept current approved launch materials organized and easier for teams in all three Acer regions (EMEA, Pan America, and Pan Asia Pacific) to locate when needed.'
     $damCardExact = "<article><strong>3 regions</strong><h3>Structured handoff and QA</h3><p>$damCardCopy</p></article>"
     Assert-Check ($systemsHtml.Contains($damCardExact)) 'Structured handoff card uses the approved enterprise DAM/CMS workflow' 'Structured handoff card is missing or differs from the approved enterprise DAM/CMS wording'
     $damForbiddenPattern = '(?i)\b(?:Adobe|AEM|email marketing|regional approval authority|managed all assets|final asset creation|created final assets|regional change notices?|regional asset-update notifications?|regional asset-update emails?)\b|\bre-announc(?:e|ed|ing)\s+(?:DAM|CMS|content-management)\s+changes?\b|\b(?:owned|administered|implemented)\s+(?:the\s+)?(?:enterprise\s+)?(?:DAM|CMS|platform)\b|\b(?:ranking|traffic|conversion|efficiency)\s+(?:increase|improvement|gain|metric|result)s?\b'
@@ -304,9 +304,9 @@ if ($systemsSectionMatch.Success) {
     $launchLinkOrderExact = $launchHrefs.Count -eq 3 -and (($launchHrefs -join "`n") -eq ($expectedLaunchHrefs -join "`n"))
     Assert-Check $launchLinkOrderExact 'Global launch evidence is exactly the approved 2022, 2023, and 2024 official videos in order' 'Global launch evidence links are missing, extra, or out of order'
     $expectedLaunchLabels = @(
-        '2022 next@acer — Clark introduced at approximately 33:10',
-        '2023 next@acer — Clark presenting Predator Orion X at approximately 35:50',
-        'Official Predator Gaming 2024 — Clark Gurden name slate at 00:35'
+        '2022 next@acer introduction of Clark at approximately 33:10',
+        '2023 next@acer presentation of Predator Orion X by Clark at approximately 35:50',
+        'Clark Gurden name slate in the official Predator Gaming 2024 video at 00:35'
     )
     $launchLabels = @($launchAnchors | ForEach-Object {
         $labelWithoutArrow = [regex]::Replace($_.Groups[2].Value, '<span\b[^>]*aria-hidden="true"[^>]*>.*?</span>', '', 'IgnoreCase, Singleline')
@@ -343,7 +343,7 @@ if ($enablementSectionMatch.Success) {
         'Intel vPro<sup>®</sup> platform, TPM 2.0, and Kensington Security Slot<sup>™</sup> support.',
         'Wi-Fi<sup>®</sup> 7, Bluetooth<sup>®</sup> 5.4 wireless technology, RJ-45, USB Type-C<sup>®</sup>, USB Type-A, HDMI, and DisplayPort<sup>™</sup>.',
         'Integrated 5 MP + IR webcam, adjustable display options, and VESA<sup>®</sup> mount support.',
-        'Meets MIL-STD 810H standards.',
+        'Acer reports military-standard durability testing. Verify the test standard for the exact model and market.',
         "Acer’s January 2026 announcement lists EPEAT<sup>®</sup> Gold registration, TCO Certified, and ENERGY STAR<sup>®</sup> 9.0 certification; exact model-and-market eligibility requires registry validation."
     )
     foreach ($requiredPartnerRow in $requiredPartnerRows) {
